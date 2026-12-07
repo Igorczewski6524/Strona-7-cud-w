@@ -1,0 +1,523 @@
+/*
+
+1. Tło i hierarchia powierzchni (Surface)
+
+W M3 nie używa się cieni do oddzielania sekcji, lecz stopniowania jasności tła:
+• --surface + --on-surface: Główne tło całej strony (body) oraz podstawowy kolor tekstu.
+• --surface-container: Pływający pasek nawigacji (header) oraz stopka (footer).
+• --surface-container-high: Standardowe karty z opisami cudów świata (np. Piramida Cheopsa, Koloseum).
+
+2. Podział tematyczny: Starożytne vs. Nowe Cuda
+
+Wykorzystaj dwa główne kolory akcentujące, aby wizualnie odróżnić obie epoki bez konieczności pisania etykiet:
+• Starożytne Cuda Świata (Terakota / Złoto):
+	• --primary-container + --on-primary-container: Duże banery (np. sekcja Hero) lub wyróżnione karty dotyczące Starożytnych Cudów.
+	• --primary + --on-primary: Główne przyciski akcji (CTA), aktywne zakładki filtrów oraz ikony przy starożytnych obiektach.
+• Nowe Cuda Świata (Turkus / Lapis Lazuli):
+	• --tertiary-container + --on-tertiary-container: Karty i sekcje poświęcone Nowym Cudom Świata (np. Machu Picchu, Petra).
+	• --tertiary + --on-tertiary: Przyciski lub odznaki (badges) przy nowożytnych cudach.
+
+3. Typografia (Fraunces + Plus Jakarta Sans)
+
+Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną historią a nowoczesnym interfejsem:
+• font-family: 'Fraunces', serif;: Używaj wyłącznie do dużych nagłówków (h1, h2 w sekcji Hero i tytułów poszczególnych cudów).
+• font-family: 'Plus Jakarta Sans', sans-serif;: Używaj do treści artykułów (p), przycisków (button), menu oraz drobnych etykiet.
+
+*/
+
+/* Import czcionek Fraunces i Plus Jakarta Sans */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;600&display=swap');
+
+/* Import ikon Material Icons */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+
+
+:root {
+  --primary: #8F4C00;
+  --on-primary: #FFFFFF;
+  --primary-container: #FFDCC2;
+  --on-primary-container: #2E1500;
+
+  --tertiary: #006874;
+  --on-tertiary: #FFFFFF;
+  --tertiary-container: #9EEFFD;
+  --on-tertiary-container: #001F24;
+
+  --surface: #FFF8F4;
+  --surface-container-low: #FDF1E9;
+  --surface-container: #F7ECE3;
+  --surface-container-high: #F1E6DD;
+  --on-surface: #221A14;
+  --outline: #837468;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #FFB77C;
+    --on-primary: #4D2700;
+    --primary-container: #6D3900;
+    --on-primary-container: #FFDCC2;
+
+    --tertiary: #82D3E0;
+    --on-tertiary: #00363D;
+    --tertiary-container: #004F58;
+    --on-tertiary-container: #9EEFFD;
+
+    --surface: #19120C;
+    --surface-container-low: #221A14;
+    --surface-container: #261E18;
+    --surface-container-high: #312822;
+    --on-surface: #F0DFD6;
+    --outline: #9D8E81;
+  }
+}
+
+
+.material-icons.primary { 
+  color: var(--primary);
+ }
+
+ .material-icons.on-primary { 
+  color: var(--on-primary);
+ }
+
+ .material-icons.primary-container { 
+  color: var(--primary-container);
+ }
+
+ .material-icons.on-primary-container { 
+  color: var(--on-primary-container);
+ }
+
+ .material-icons.tertiary { 
+  color: var(--tertiary);
+ }
+
+ .material-icons.on-tertiary { 
+  color: var(--on-tertiary);
+ }
+ 
+ .material-icons.tertiary-container { 
+  color: var(--tertiary-container);
+ }
+
+ .material-icons.on-tertiary-container { 
+  color: var(--on-tertiary-container);
+ }
+
+ .material-icons.surface { 
+  color: var(--surface);
+ }
+
+ .material-icons.surface-container-low { 
+  color: var(--surface-container-low);
+ }
+
+ .material-icons.surface-container { 
+  color: var(--surface-container);
+ }
+
+ .material-icons.surface-container-high { 
+  color: var(--surface-container-high);
+ }
+
+ .material-icons.on-surface { 
+  color: var(--on-surface);
+ }
+
+ .material-icons.outline { 
+  color: var(--outline);
+ }
+
+
+
+
+
+
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  background-color: #222;
+  padding: 15px 20px;
+  position: relative;
+  font-family: sans-serif;
+}
+
+.menu-toggle,
+.submenu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  cursor: pointer;
+}
+
+/* Styl kontenera ikon */
+.hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  user-select: none; /* Zapobiega przypadkowemu zaznaczeniu tekstu ikony */
+}
+
+/* Rozmiar samych ikon Material Icons */
+.hamburger .material-icons {
+  font-size: 32px;
+}
+
+/* Domyślnie ukryta ikona zamknięcia (X) */
+.hamburger .icon-close {
+  display: none;
+}
+
+/* Gdy menu jest otwarte (:checked): ukrywamy hamburgera, pokazujemy krzyżyk */
+.menu-toggle:checked ~ .hamburger .icon-menu {
+  display: none;
+}
+
+.menu-toggle:checked ~ .hamburger .icon-close {
+  display: inline-block;
+}
+
+
+.nav-list {
+  display: none;
+  list-style: none;
+  flex-direction: column;
+  background-color: #333;
+  margin-top: 15px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.submenu-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  padding: 14px 20px;
+  border-bottom: 1px solid #444;
+  cursor: pointer;
+  font-weight: bold;
+  user-select: none;
+}
+
+.submenu-label:hover {
+  background-color: #3d3d3d;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.submenu {
+  display: none;
+  list-style: none;
+  background-color: #2a2a2a;
+}
+
+.submenu li a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  padding: 12px 20px 12px 35px; 
+  border-bottom: 1px solid #383838;
+  font-size: 0.95rem;
+}
+
+.submenu li a:hover {
+  background-color: #444;
+  color: #fff;
+}
+
+.nav-item {
+  text-align: center;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-btn:hover {
+  background-color: #3d3d3d;
+}
+
+.menu-toggle:checked ~ .nav-list {
+  display: flex;
+}
+
+.submenu-toggle:checked ~ .submenu {
+  display: block;
+}
+
+.submenu-toggle:checked ~ .submenu-label .arrow {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav-list {
+    position: absolute;
+    top: 100%;
+    left: 20px;
+    width: 300px;
+    margin-top: 5px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hamburger {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    width: auto;
+    background-color: transparent;
+    margin-top: 0;
+    overflow: visible;
+  }
+
+  .has-submenu {
+    position: relative;
+  }
+
+  .submenu-label {
+    border-bottom: none;
+    gap: 8px;
+  }
+
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    border-radius: 5px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+  }
+
+  .submenu li a {
+    padding: 12px 20px;
+  }
+
+  .has-submenu:hover .submenu {
+    display: block;
+  }
+
+  .has-submenu:hover .arrow {
+    transform: rotate(180deg);
+  }
+}
+
+/* Hierarchiczne klasy kolorów M3 */
+.primary:not(.material-icons) {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.on-primary:not(.material-icons) { color: var(--on-primary); }
+
+.primary-container:not(.material-icons) {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.on-primary-container:not(.material-icons) { color: var(--on-primary-container); }
+
+.tertiary:not(.material-icons) {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+
+.on-tertiary:not(.material-icons) { color: var(--on-tertiary); }
+
+.tertiary-container:not(.material-icons) {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+.on-tertiary-container:not(.material-icons) { color: var(--on-tertiary-container); }
+
+.surface:not(.material-icons) {
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+.surface-container-low:not(.material-icons) {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+
+.surface-container:not(.material-icons) {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+.surface-container-high:not(.material-icons) {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.on-surface:not(.material-icons) { color: var(--on-surface); }
+
+/* Sekcje artykułu */
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.article {
+  width: min(343px, calc(100% - 32px));
+  margin: 16px auto 32px;
+}
+
+.article-hero,
+.article-toc,
+.article-section {
+  border-radius: 5px;
+}
+
+.article-hero {
+  text-align: center;
+  padding: 12px 16px 11px;
+  margin-bottom: 16px;
+}
+
+.article-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  line-height: 1.15;
+  margin: 0 0 5px;
+}
+
+.article-hero p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.article-toc {
+  border: 1px solid var(--outline);
+  text-align: center;
+  padding: 13px 16px 12px;
+  margin-bottom: 16px;
+}
+
+.article-toc h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.article-toc ol {
+  list-style-position: inside;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.article-toc a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.article-section {
+  border: 1px solid var(--outline);
+  padding: 20px 18px 18px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.article-section h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.article-section p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 auto 12px;
+}
+
+.article-section p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .article {
+    width: min(760px, calc(100% - 48px));
+  }
+
+  .article-hero {
+    padding: 20px 24px;
+  }
+
+  .article-hero h1 {
+    font-size: 32px;
+  }
+
+  .article-hero p {
+    font-size: 18px;
+  }
+
+  .article-toc {
+    padding: 24px 32px;
+  }
+
+  .article-toc h2 {
+    font-size: 22px;
+  }
+
+  .article-toc ol {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .article-section {
+    padding: 28px 32px;
+  }
+
+  .article-section h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .article-section p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+}
+
+
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-inline: 20px;
+}
