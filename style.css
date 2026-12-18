@@ -338,6 +338,10 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
   .has-submenu:hover .arrow {
     transform: rotate(180deg);
   }
+
+  .map {
+    height: 450px;
+  }
 }
 
 /* Hierarchiczne klasy kolorów M3 */
@@ -469,6 +473,46 @@ body {
   font-size: 14px;
   line-height: 1.55;
   margin: 0 auto 12px;
+  text-align: justify;
+}
+
+.article-section li {
+  text-align: justify;
+}
+
+.article-section table {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--surface);
+  text-align: left;
+}
+
+.article-section th,
+.article-section td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--outline);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.article-section th + th,
+.article-section th + td,
+.article-section td + th,
+.article-section td + td {
+  border-left: 1px solid var(--outline);
+}
+
+.article-section tr:first-child {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+
+.article-section tr:last-child > * {
+  border-bottom: 0;
 }
 
 .article-section p:last-child {
@@ -527,4 +571,14 @@ body {
   flex-direction: column;
   gap: 12px;
   padding-inline: 20px;
+}
+
+.img-desc {
+  color: gray;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.map{
+  height: 350px;
 }
