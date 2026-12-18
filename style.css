@@ -274,6 +274,13 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
   transform: rotate(180deg);
 }
 
+@media (max-width: 1023px) {
+  .nav-btn {
+    display: flex;
+    width: 100%;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 1023px) {
   .nav-list {
     position: absolute;
