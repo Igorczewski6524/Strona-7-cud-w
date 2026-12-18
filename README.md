@@ -1,0 +1,2 @@
+Strona jest w jasnym lub ciemnym motywie na podstawie ustawień urządzenia (lub na podstawie opcji ustawionej w opcjach deweloperskich)
+Główna różnica pomiędzy stronami to sposób wyświetlania menu (dla układu PC jest to pasek na górze, dla układu tabletu hamburger menu (jako dymek), a dla telefonu jako hamburger menu (perzyklejone do góry ekarnu))
