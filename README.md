@@ -1,3 +1,3 @@
 Strona jest w jasnym lub ciemnym motywie na podstawie ustawień urządzenia (lub na podstawie opcji ustawionej w opcjach deweloperskich)
-Główna różnica pomiędzy stronami to sposób wyświetlania menu (dla układu PC jest to pasek na górze, dla układu tabletu hamburger menu (jako dymek), a dla telefonu jako hamburger menu (perzyklejone do góry ekarnu))
+Główna różnica pomiędzy stronami to sposób wyświetlania menu (dla układu PC jest to pasek na górze, dla układu tabletu hamburger menu (jako dymek), a dla telefonu jako hamburger menu (perzyklejone do góry ekarnu)) oraz brak sekcji z ilustracją w trybie dla telefonów
 Podczas skalowania strony przy użyciu narzędzi deweloperskich mapa google maps umie zachowywać się i skalować dosyć dziwnie, jednak podczas wyświetlania strony na telefonie ta wygląda poprawnie.
