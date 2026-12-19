@@ -591,6 +591,14 @@ body {
   font-style: italic;
 }
 
+.img-desc a {
+  color: lightskyblue;
+  
+}
+.img-desc a:visited {
+  color: #82D3E0;
+}
+
 .map{
   height: 350px;
 }
