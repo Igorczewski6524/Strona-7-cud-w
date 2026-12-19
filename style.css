@@ -608,6 +608,95 @@ body {
   display: none;
 }
 
+.gallery-page {
+  width: min(1200px, calc(100% - 32px));
+  margin: 32px auto 48px;
+}
+
+.gallery-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.gallery-header h1 {
+  margin-bottom: 8px;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.gallery-header p {
+  color: var(--outline);
+}
+
+.gallery-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.gallery-thumbnails {
+  min-width: 0;
+}
+
+.gallery-thumbnails ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.gallery-thumbnail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  text-decoration: none;
+}
+
+.gallery-thumbnail img {
+  width: 88px;
+  height: 64px;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.gallery-thumbnail:hover,
+.gallery-thumbnail:focus-visible {
+  border-color: var(--primary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.gallery-thumbnail:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.gallery-preview {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  background: var(--surface-container);
+}
+
+.gallery-preview iframe {
+  display: block;
+  width: 100%;
+  height: min(72vh, 760px);
+  min-height: 420px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--surface);
+}
+
 .site-footer {
   margin-top: 32px;
   padding: 18px 24px;
@@ -617,6 +706,35 @@ body {
   font-size: 14px;
   font-weight: 600;
   text-align: center;
+}
+
+@media (max-width: 767px) {
+  .gallery-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery-thumbnails ul {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .gallery-thumbnail {
+    flex: 0 0 132px;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .gallery-thumbnail img {
+    width: 100%;
+    height: 84px;
+  }
+
+  .gallery-preview iframe {
+    height: min(65vh, 560px);
+    min-height: 280px;
+  }
 }
 
 @media (min-width: 1024px) {
