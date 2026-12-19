@@ -351,9 +351,6 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
     transform: rotate(180deg);
   }
 
-  .map {
-    height: 450px;
-  }
 }
 
 /* Hierarchiczne klasy kolorów M3 */
@@ -599,6 +596,10 @@ body {
   color: #82D3E0;
 }
 
-.map{
-  height: 350px;
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
