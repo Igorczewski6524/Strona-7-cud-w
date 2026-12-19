@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 cudów</title>
+  <meta name="theme-color" content="#FFF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#19120C" media="(prefers-color-scheme: dark)">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  
+  <label for="menu-toggle" class="hamburger">
+    <span class="material-icons icon-menu">menu</span>
+    <span class="material-icons icon-close">close</span>
+  </label>
+
+  <ul class="nav-list">
+    
+    <li class="has-submenu">
+      <input type="checkbox" id="sub-1" class="submenu-toggle">
+      <label for="sub-1" class="submenu-label">
+        7 cudów świata <span class="material-icons arrow">keyboard_arrow_down</span>
+      </label>
+      <ul class="submenu">
+        <li><a href="stare_cuda/kolos_rodyjski.html">Kolos Rodyjski</a></li>
+        <li><a href="stare_cuda/latarnia_morska_na_faros.html">Latarnia morska na Faros</a></li>
+        <li><a href="stare_cuda/piramida_cheopsa.html">Piramida Cheopsa</a></li>
+        <li><a href="stare_cuda/wiszące_ogrody_semiramidy.html">Wiszące ogrody Semiramidy</a></li>
+        <li><a href="stare_cuda/swiątynia_artemidy_w_efezie.html">Świątynia Artemidy w Efezie</a></li>
+        <li><a href="stare_cuda/posąg_zeusa_w_olimpii.html">Posąg Zeusa w Olimpii</a></li>
+        <li><a href="stare_cuda/mauzoleum_w_halikarnasie.html">Mauzoleum w Halikarnasie</a></li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <a href="index.html" class="nav-btn">
+        <span class="material-icons ">home</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a href="gallery.html" class="nav-btn">
+        <span class="material-icons">photo_library</span>
+      </a>
+    </li>
+
+  </ul>
+</nav>
+
+<main class="gallery-page">
+  <header class="gallery-header">
+    <h1>Galeria siedmiu cudów świata</h1>
+    <p>Wybierz miniaturę, aby wyświetlić obraz.</p>
+  </header>
+
+  <div class="gallery-layout">
+    <nav class="gallery-thumbnails" aria-label="Wybierz obraz">
+      <ul>
+        <li>
+          <a class="gallery-thumbnail" href="assets/img/Colossus_of_Rhodes.webp" target="gallery-preview">
+            <img src="assets/img/Colossus_of_Rhodes.webp" alt="" />
+            <span>Kolos Rodyjski</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-thumbnail" href="assets/img/faros.webp" target="gallery-preview">
+            <img src="assets/img/faros.webp" alt="" />
+            <span>Latarnia morska na Faros</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-thumbnail" href="assets/img/giza.webp" target="gallery-preview">
+            <img src="assets/img/giza.webp" alt="" />
+            <span>Piramida Cheopsa</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-thumbnail" href="assets/img/Hanging_Gardens_of_Babylon.webp" target="gallery-preview">
+            <img src="assets/img/Hanging_Gardens_of_Babylon.webp" alt="" />
+            <span>Wiszące ogrody Semiramidy</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-thumbnail" href="assets/img/efez.webp" target="gallery-preview">
+            <img src="assets/img/efez.webp" alt="" />
+            <span>Świątynia Artemidy w Efezie</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-thumbnail" href="assets/img/zeus.webp" target="gallery-preview">
+            <img src="assets/img/zeus.webp" alt="" />
+            <span>Posąg Zeusa w Olimpii</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-thumbnail" href="assets/img/Musoleum.webp" target="gallery-preview">
+            <img src="assets/img/Musoleum.webp" alt="" />
+            <span>Mauzoleum w Halikarnasie</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <figure class="gallery-preview">
+      <iframe
+        name="gallery-preview"
+        src="assets/img/Colossus_of_Rhodes.webp"
+        title="Podgląd obrazu z galerii"
+      ></iframe>
+    </figure>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Igor Kuran, 2ta</p>
+</footer>
+
+</body>
+</html>
+
+
+
+<!--
+  <section class="article-section primary-container">
+    <h2>tytuł</h2>
+    <p>paragraf1</p>
+    <p>paragraf2</p>
+  </section>
+
+-->
