@@ -145,6 +145,10 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
 }
 
 .navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   background-color: #222;
   padding: 15px 20px;
   position: relative;
@@ -262,6 +266,90 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
   background-color: #3d3d3d;
 }
 
+.wonder-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  margin-left: auto;
+  border: 1px solid var(--outline);
+  border-radius: 50%;
+  background: var(--surface-container);
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.wonder-mark:hover {
+  transform: scale(1.06);
+  border-color: var(--primary);
+}
+
+.wonder-mark:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.wonder-mark__orbit {
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed var(--outline);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 2%, var(--primary) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 88% 15%, var(--primary) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 98% 56%, var(--primary) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 77% 91%, var(--primary) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 27% 96%, var(--primary) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 2% 60%, var(--primary) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 13% 18%, var(--primary) 0 1.5px, transparent 2px);
+  animation: wonder-orbit 32s linear infinite;
+}
+
+.wonder-mark__temple {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 30px;
+  height: 28px;
+  background:
+    repeating-linear-gradient(90deg, var(--primary) 0 3px, transparent 3px 7px) 3px 10px / 24px 12px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) 0 22px / 30px 3px no-repeat,
+    linear-gradient(var(--primary), var(--primary)) 3px 26px / 24px 2px no-repeat;
+  animation: wonder-temple-glow 4s ease-in-out infinite;
+}
+
+.wonder-mark__temple::before {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  width: 28px;
+  height: 10px;
+  background: linear-gradient(var(--primary-container), var(--primary));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: "";
+}
+
+@keyframes wonder-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wonder-temple-glow {
+  0%, 100% {
+    opacity: 0.88;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-1px);
+  }
+}
+
 .menu-toggle:checked ~ .nav-list {
   display: flex;
 }
@@ -276,6 +364,17 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
 
 .hide_on_mobile {
   display: none;
+}
+
+@media (max-width: 767px) {
+  .nav-list {
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    left: 20px;
+    z-index: 100;
+    margin-top: 5px;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -298,6 +397,15 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
 
   .hide_on_mobile {
     display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wonder-mark,
+  .wonder-mark__orbit,
+  .wonder-mark__temple {
+    animation: none;
+    transition: none;
   }
 }
 
