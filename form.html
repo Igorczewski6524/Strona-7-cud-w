@@ -1,87 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>7 cudów</title>
-  <meta name="theme-color" content="#FFF8F4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#19120C" media="(prefers-color-scheme: dark)">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7 cudów</title>
+    <meta name="theme-color" content="#FFF8F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#19120C" media="(prefers-color-scheme: dark)" />
 
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
 
-<nav class="navbar">
-  <input type="checkbox" id="menu-toggle" class="menu-toggle">
-  
-  <label for="menu-toggle" class="hamburger">
-    <span class="material-icons icon-menu">menu</span>
-    <span class="material-icons icon-close">close</span>
-  </label>
-
-  <ul class="nav-list">
-    
-    <li class="has-submenu">
-      <input type="checkbox" id="sub-1" class="submenu-toggle">
-      <label for="sub-1" class="submenu-label">
-        7 cudów świata <span class="material-icons arrow">keyboard_arrow_down</span>
+      <label for="menu-toggle" class="hamburger">
+        <span class="material-icons icon-menu">menu</span>
+        <span class="material-icons icon-close">close</span>
       </label>
-      <ul class="submenu">
-        <li><a href="stare_cuda/kolos_rodyjski.html">Kolos Rodyjski</a></li>
-        <li><a href="stare_cuda/latarnia_morska_na_faros.html">Latarnia morska na Faros</a></li>
-        <li><a href="stare_cuda/piramida_cheopsa.html">Piramida Cheopsa</a></li>
-        <li><a href="stare_cuda/wiszące_ogrody_semiramidy.html">Wiszące ogrody Semiramidy</a></li>
-        <li><a href="stare_cuda/swiątynia_artemidy_w_efezie.html">Świątynia Artemidy w Efezie</a></li>
-        <li><a href="stare_cuda/posąg_zeusa_w_olimpii.html">Posąg Zeusa w Olimpii</a></li>
-        <li><a href="stare_cuda/mauzoleum_w_halikarnasie.html">Mauzoleum w Halikarnasie</a></li>
+
+      <ul class="nav-list">
+        <li class="has-submenu">
+          <input type="checkbox" id="sub-1" class="submenu-toggle" />
+          <label for="sub-1" class="submenu-label">
+            7 cudów świata <span class="material-icons arrow">keyboard_arrow_down</span>
+          </label>
+          <ul class="submenu">
+            <li><a href="stare_cuda/kolos_rodyjski.html">Kolos Rodyjski</a></li>
+            <li><a href="stare_cuda/latarnia_morska_na_faros.html">Latarnia morska na Faros</a></li>
+            <li><a href="stare_cuda/piramida_cheopsa.html">Piramida Cheopsa</a></li>
+            <li>
+              <a href="stare_cuda/wiszące_ogrody_semiramidy.html">Wiszące ogrody Semiramidy</a>
+            </li>
+            <li>
+              <a href="stare_cuda/swiątynia_artemidy_w_efezie.html">Świątynia Artemidy w Efezie</a>
+            </li>
+            <li><a href="stare_cuda/posąg_zeusa_w_olimpii.html">Posąg Zeusa w Olimpii</a></li>
+            <li><a href="stare_cuda/mauzoleum_w_halikarnasie.html">Mauzoleum w Halikarnasie</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="index.html" class="nav-btn" title="Strona główna">
+            <span class="material-icons">home</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="gallery.html" class="nav-btn" title="Galeria">
+            <span class="material-icons">photo_library</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="attribution.html" class="nav-btn" title="Informacja o źródłach">
+            <span class="material-icons">attribution</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a href="form.html" class="nav-btn" title="Opinia">
+            <span class="material-icons">rate_review</span>
+          </a>
+        </li>
       </ul>
-    </li>
+    </nav>
 
-    <li class="nav-item">
-      <a href="index.html" class="nav-btn" title="Strona główna">
-        <span class="material-icons ">home</span>
-      </a>
-    </li>
+    <main class="article">
+      <header class="article-hero primary-container">
+        <h1>Opinnia</h1>
+      </header>
+    </main>
 
-    <li class="nav-item">
-      <a href="gallery.html" class="nav-btn" title="Galeria">
-        <span class="material-icons">photo_library</span>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="attribution.html" class="nav-btn" title="Informacja o źródłach">
-        <span class="material-icons">attribution</span>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="form.html" class="nav-btn" title="Formularz">
-        <span class="material-icons">rate_review</span>
-      </a>
-    </li>
-
-  </ul>
-</nav>
-
-
-<main class="article">
-  <header class="article-hero primary-container">
-    <h1>Opinnia</h1>
-  </header>
-
-
-
-</main>
-
-<footer class="site-footer">
-  <p>Igor Kuran, 2ta</p>
-</footer>
-
-</body>
+    <footer class="site-footer">
+      <p>Igor Kuran, 2ta</p>
+    </footer>
+  </body>
 </html>
-
-
 
 <!--
   <section class="article-section primary-container">
