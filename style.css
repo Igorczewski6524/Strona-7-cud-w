@@ -789,6 +789,21 @@ body {
   object-fit: cover;
 }
 
+.gallery-thumbnail-video {
+  display: grid;
+  width: 64px;
+  height: 96px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--surface-container-high);
+  color: var(--primary);
+}
+
+.gallery-thumbnail-video .material-icons {
+  font-size: 40px;
+}
+
 .gallery-thumbnail:hover,
 .gallery-thumbnail:focus-visible {
   border-color: var(--primary);
@@ -807,7 +822,8 @@ body {
 #gallery-gardens:checked ~ .gallery-layout .gallery-slide-gardens,
 #gallery-artemis:checked ~ .gallery-layout .gallery-slide-artemis,
 #gallery-zeus:checked ~ .gallery-layout .gallery-slide-zeus,
-#gallery-mausoleum:checked ~ .gallery-layout .gallery-slide-mausoleum {
+#gallery-mausoleum:checked ~ .gallery-layout .gallery-slide-mausoleum,
+#gallery-video:checked ~ .gallery-layout .gallery-slide-video {
   display: block;
 }
 
@@ -817,7 +833,8 @@ body {
 #gallery-gardens:checked ~ .gallery-layout label[for="gallery-gardens"],
 #gallery-artemis:checked ~ .gallery-layout label[for="gallery-artemis"],
 #gallery-zeus:checked ~ .gallery-layout label[for="gallery-zeus"],
-#gallery-mausoleum:checked ~ .gallery-layout label[for="gallery-mausoleum"] {
+#gallery-mausoleum:checked ~ .gallery-layout label[for="gallery-mausoleum"],
+#gallery-video:checked ~ .gallery-layout label[for="gallery-video"] {
   border-color: var(--primary);
   background: var(--primary-container);
   color: var(--on-primary-container);
@@ -829,7 +846,8 @@ body {
 #gallery-gardens:focus-visible ~ .gallery-layout label[for="gallery-gardens"],
 #gallery-artemis:focus-visible ~ .gallery-layout label[for="gallery-artemis"],
 #gallery-zeus:focus-visible ~ .gallery-layout label[for="gallery-zeus"],
-#gallery-mausoleum:focus-visible ~ .gallery-layout label[for="gallery-mausoleum"] {
+#gallery-mausoleum:focus-visible ~ .gallery-layout label[for="gallery-mausoleum"],
+#gallery-video:focus-visible ~ .gallery-layout label[for="gallery-video"] {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
@@ -851,6 +869,10 @@ body {
   width: min(100%, 480px, 48vh);
 }
 
+.gallery-slide-video {
+  width: min(100%, 800px);
+}
+
 .gallery-preview iframe {
   display: block;
   width: 100%;
@@ -859,6 +881,17 @@ body {
   border: 0;
   border-radius: 5px;
   background: var(--surface);
+}
+
+.gallery-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 5px;
+  background: #000;
+  object-fit: contain;
 }
 
 .gallery-frame-root {
@@ -929,6 +962,11 @@ body {
   }
 
   .gallery-thumbnail img {
+    width: 72px;
+    height: 108px;
+  }
+
+  .gallery-thumbnail-video {
     width: 72px;
     height: 108px;
   }
