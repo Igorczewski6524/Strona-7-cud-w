@@ -370,10 +370,14 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
   .nav-list {
     position: absolute;
     top: 100%;
-    right: 20px;
-    left: 20px;
+    right: 0;
+    left: 0;
+    width: auto;
     z-index: 100;
-    margin-top: 5px;
+    max-height: calc(100vh - 88px);
+    margin-top: 0;
+    overflow-y: auto;
+    border-radius: 0;
   }
 }
 
