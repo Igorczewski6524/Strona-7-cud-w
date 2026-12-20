@@ -365,7 +365,7 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 599px) {
   .nav-list {
     position: absolute;
     top: 100%;
@@ -380,14 +380,14 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .nav-btn {
     display: flex;
     width: 100%;
   }
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 600px) and (max-width: 1199px) {
   .nav-list {
     position: absolute;
     top: 100%;
@@ -412,7 +412,7 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .hamburger {
     display: none;
   }
@@ -763,9 +763,13 @@ body {
   background: var(--surface-container-high);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .article {
     width: min(760px, calc(100% - 48px));
+  }
+
+  .article.home-page {
+    width: min(900px, calc(100% - 48px));
   }
 
   .article-hero {
@@ -1065,7 +1069,7 @@ body {
   text-align: center;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 599px) {
   .gallery-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1094,7 +1098,7 @@ body {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .page-toc {
     display: block;
     background: var(--surface-container);
@@ -1134,5 +1138,31 @@ body {
   .page-toc a:focus-visible {
     outline: 2px solid var(--outline);
     outline-offset: 2px;
+  }
+
+  .article.home-page {
+    display: grid;
+    width: min(1200px, calc(100% - 64px));
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .article.home-page > .article-hero,
+  .article.home-page > .article-section {
+    margin: 0;
+  }
+
+  .article.home-page > .article-hero,
+  .article.home-page > .home-intro {
+    grid-column: 1 / -1;
+  }
+
+  .article.home-page > .home-wonders {
+    grid-column: 1;
+  }
+
+  .article.home-page > .home-facts {
+    grid-column: 2;
   }
 }
