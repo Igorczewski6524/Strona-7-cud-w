@@ -11,6 +11,7 @@
     <meta name="author" content="Igor Kuran" />
 
     <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
   </head>
   <body>
     <nav class="navbar">
@@ -72,10 +73,85 @@
       </a>
     </nav>
 
-    <main class="article">
+    <main class="article survey-page">
       <header class="article-hero primary-container">
-        <h1>Opinia</h1>
+        <h1>Opinia o stronie</h1>
+        <p>Wypełnij krótką ankietę o projekcie siedmiu cudów świata.</p>
       </header>
+
+      <section class="article-section survey-card" aria-labelledby="survey-heading">
+        <h2 id="survey-heading">Podziel się opinią</h2>
+        <p class="survey-note">Ankieta demonstracyjna — odpowiedzi nie są zapisywane.</p>
+
+        <form class="survey-form" action="form.html" method="get">
+          <div class="survey-field">
+            <label for="survey-name">Imię (opcjonalnie)</label>
+            <input
+              id="survey-name"
+              name="imie"
+              type="text"
+              maxlength="40"
+              autocomplete="given-name"
+              placeholder="Np. Jan"
+            />
+          </div>
+
+          <fieldset class="survey-fieldset">
+            <legend>Jak oceniasz stronę?</legend>
+            <div class="survey-radio-list">
+              <label class="survey-option">
+                <input type="radio" name="ocena" value="bardzo-dobrze" required />
+                <span>Bardzo dobrze</span>
+              </label>
+              <label class="survey-option">
+                <input type="radio" name="ocena" value="dobrze" />
+                <span>Dobrze</span>
+              </label>
+              <label class="survey-option">
+                <input type="radio" name="ocena" value="srednio" />
+                <span>Średnio</span>
+              </label>
+              <label class="survey-option">
+                <input type="radio" name="ocena" value="do-poprawy" />
+                <span>Wymaga poprawy</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="survey-field">
+            <label for="survey-favorite">Która część strony podoba Ci się najbardziej?</label>
+            <select id="survey-favorite" name="ulubiona-czesc" required>
+              <option value="" selected disabled>Wybierz odpowiedź</option>
+              <option value="opisy">Opisy siedmiu cudów</option>
+              <option value="galeria">Galeria</option>
+              <option value="nawigacja">Nawigacja i wygląd</option>
+              <option value="inne">Inna część</option>
+            </select>
+          </div>
+
+          <div class="survey-field">
+            <label for="survey-suggestion">Co warto ulepszyć? (opcjonalnie)</label>
+            <textarea
+              id="survey-suggestion"
+              name="sugestia"
+              rows="4"
+              maxlength="500"
+              placeholder="Wpisz swoją sugestię"
+            ></textarea>
+          </div>
+
+          <div class="survey-actions">
+            <button class="survey-button survey-submit" type="submit">
+              <span class="material-icons" aria-hidden="true">send</span>
+              <span>Wyślij</span>
+            </button>
+            <button class="survey-button survey-reset" type="reset">
+              <span class="material-symbols-outlined" aria-hidden="true">ink_eraser</span>
+              <span>Wyczyść</span>
+            </button>
+          </div>
+        </form>
+      </section>
     </main>
 
     <footer class="site-footer">
