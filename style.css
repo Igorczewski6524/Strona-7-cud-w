@@ -883,7 +883,7 @@ body {
   background: var(--surface);
 }
 
-.gallery-video {
+.gallery-preview iframe.gallery-video {
   display: block;
   width: 100%;
   height: auto;
@@ -891,7 +891,6 @@ body {
   border: 0;
   border-radius: 5px;
   background: #000;
-  object-fit: contain;
 }
 
 .gallery-frame-root {
