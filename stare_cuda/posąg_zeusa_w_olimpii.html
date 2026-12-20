@@ -11,21 +11,22 @@
     <meta name="author" content="Igor Kuran" />
 
     <link rel="stylesheet" href="../style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
   </head>
   <body>
     <nav class="navbar">
       <input type="checkbox" id="menu-toggle" class="menu-toggle" />
 
-      <label for="menu-toggle" class="hamburger">
-        <span class="material-icons icon-menu">menu</span>
-        <span class="material-icons icon-close">close</span>
+      <label for="menu-toggle" class="hamburger" aria-label="Menu">
+        <span class="material-symbols-outlined icon-menu" aria-hidden="true">menu</span>
+        <span class="material-symbols-outlined icon-close" aria-hidden="true">close</span>
       </label>
 
       <ul class="nav-list">
         <li class="has-submenu">
           <input type="checkbox" id="sub-1" class="submenu-toggle" />
           <label for="sub-1" class="submenu-label">
-            7 cudów świata <span class="material-icons arrow">keyboard_arrow_down</span>
+            7 cudów świata <span class="material-symbols-outlined arrow" aria-hidden="true">keyboard_arrow_down</span>
           </label>
           <ul class="submenu">
             <li><a href="kolos_rodyjski.html">Kolos Rodyjski</a></li>
@@ -38,24 +39,24 @@
           </ul>
         </li>
         <li class="nav-item">
-          <a href="../index.html" class="nav-btn" title="Strona główna">
-            <span class="material-icons">home</span>
+          <a href="../index.html" class="nav-btn" title="Strona główna" aria-label="Strona główna">
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
           </a>
         </li>
 
         <li class="nav-item">
-          <a href="../gallery.html" class="nav-btn" title="Galeria">
-            <span class="material-icons">photo_library</span>
+          <a href="../gallery.html" class="nav-btn" title="Galeria" aria-label="Galeria">
+            <span class="material-symbols-outlined" aria-hidden="true">photo_library</span>
           </a>
         </li>
         <li class="nav-item">
-          <a href="../attribution.html" class="nav-btn" title="Informacja o źródłach">
-            <span class="material-icons">attribution</span>
+          <a href="../attribution.html" class="nav-btn" title="Informacja o źródłach" aria-label="Informacja o źródłach">
+            <span class="material-symbols-outlined" aria-hidden="true">attribution</span>
           </a>
         </li>
         <li class="nav-item">
-          <a href="../form.html" class="nav-btn" title="Opinia">
-            <span class="material-icons">rate_review</span>
+          <a href="../form.html" class="nav-btn" title="Opinia" aria-label="Opinia">
+            <span class="material-symbols-outlined" aria-hidden="true">rate_review</span>
           </a>
         </li>
       </ul>

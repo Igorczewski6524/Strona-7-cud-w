@@ -28,8 +28,7 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
 /* Import czcionek Fraunces i Plus Jakarta Sans */
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;600&display=swap');
 
-/* Import ikon Material Icons */
-@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+/* Czcionka Material Symbols jest ładowana z plików HTML. */
 
 
 
@@ -74,61 +73,61 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
 }
 
 
-.material-icons.primary { 
+.material-symbols-outlined.primary {
   color: var(--primary);
- }
+}
 
- .material-icons.on-primary { 
+.material-symbols-outlined.on-primary {
   color: var(--on-primary);
- }
+}
 
- .material-icons.primary-container { 
+.material-symbols-outlined.primary-container {
   color: var(--primary-container);
- }
+}
 
- .material-icons.on-primary-container { 
+.material-symbols-outlined.on-primary-container {
   color: var(--on-primary-container);
- }
+}
 
- .material-icons.tertiary { 
+.material-symbols-outlined.tertiary {
   color: var(--tertiary);
- }
+}
 
- .material-icons.on-tertiary { 
+.material-symbols-outlined.on-tertiary {
   color: var(--on-tertiary);
- }
- 
- .material-icons.tertiary-container { 
+}
+
+.material-symbols-outlined.tertiary-container {
   color: var(--tertiary-container);
- }
+}
 
- .material-icons.on-tertiary-container { 
+.material-symbols-outlined.on-tertiary-container {
   color: var(--on-tertiary-container);
- }
+}
 
- .material-icons.surface { 
+.material-symbols-outlined.surface {
   color: var(--surface);
- }
+}
 
- .material-icons.surface-container-low { 
+.material-symbols-outlined.surface-container-low {
   color: var(--surface-container-low);
- }
+}
 
- .material-icons.surface-container { 
+.material-symbols-outlined.surface-container {
   color: var(--surface-container);
- }
+}
 
- .material-icons.surface-container-high { 
+.material-symbols-outlined.surface-container-high {
   color: var(--surface-container-high);
- }
+}
 
- .material-icons.on-surface { 
+.material-symbols-outlined.on-surface {
   color: var(--on-surface);
- }
+}
 
- .material-icons.outline { 
+.material-symbols-outlined.outline {
   color: var(--outline);
- }
+}
 
 
 
@@ -179,8 +178,8 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
   user-select: none; /* Zapobiega przypadkowemu zaznaczeniu tekstu ikony */
 }
 
-/* Rozmiar samych ikon Material Icons */
-.hamburger .material-icons {
+/* Rozmiar samych ikon Material Symbols */
+.hamburger .material-symbols-outlined {
   font-size: 32px;
 }
 
@@ -466,55 +465,55 @@ Połącz dwa załadowane fonty, aby uzyskać kontrast między monumentalną hist
 }
 
 /* Hierarchiczne klasy kolorów M3 */
-.primary:not(.material-icons) {
+.primary:not(.material-symbols-outlined) {
   background: var(--primary);
   color: var(--on-primary);
 }
 
-.on-primary:not(.material-icons) { color: var(--on-primary); }
+.on-primary:not(.material-symbols-outlined) { color: var(--on-primary); }
 
-.primary-container:not(.material-icons) {
+.primary-container:not(.material-symbols-outlined) {
   background: var(--primary-container);
   color: var(--on-primary-container);
 }
 
-.on-primary-container:not(.material-icons) { color: var(--on-primary-container); }
+.on-primary-container:not(.material-symbols-outlined) { color: var(--on-primary-container); }
 
-.tertiary:not(.material-icons) {
+.tertiary:not(.material-symbols-outlined) {
   background: var(--tertiary);
   color: var(--on-tertiary);
 }
 
-.on-tertiary:not(.material-icons) { color: var(--on-tertiary); }
+.on-tertiary:not(.material-symbols-outlined) { color: var(--on-tertiary); }
 
-.tertiary-container:not(.material-icons) {
+.tertiary-container:not(.material-symbols-outlined) {
   background: var(--tertiary-container);
   color: var(--on-tertiary-container);
 }
 
-.on-tertiary-container:not(.material-icons) { color: var(--on-tertiary-container); }
+.on-tertiary-container:not(.material-symbols-outlined) { color: var(--on-tertiary-container); }
 
-.surface:not(.material-icons) {
+.surface:not(.material-symbols-outlined) {
   background: var(--surface);
   color: var(--on-surface);
 }
 
-.surface-container-low:not(.material-icons) {
+.surface-container-low:not(.material-symbols-outlined) {
   background: var(--surface-container-low);
   color: var(--on-surface);
 }
 
-.surface-container:not(.material-icons) {
+.surface-container:not(.material-symbols-outlined) {
   background: var(--surface-container);
   color: var(--on-surface);
 }
 
-.surface-container-high:not(.material-icons) {
+.surface-container-high:not(.material-symbols-outlined) {
   background: var(--surface-container-high);
   color: var(--on-surface);
 }
 
-.on-surface:not(.material-icons) { color: var(--on-surface); }
+.on-surface:not(.material-symbols-outlined) { color: var(--on-surface); }
 
 /* Sekcje artykułu */
 body {
@@ -638,6 +637,130 @@ body {
 
 .article-section p:last-child {
   margin-bottom: 0;
+}
+
+.survey-card {
+  background: var(--surface-container);
+  text-align: left;
+}
+
+.survey-card h2,
+.survey-note {
+  text-align: center;
+}
+
+.survey-note {
+  color: var(--outline);
+  font-size: 13px;
+}
+
+.survey-form {
+  display: grid;
+  gap: 20px;
+  text-align: left;
+}
+
+.survey-field,
+.survey-fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  border: 0;
+  text-align: left;
+}
+
+.survey-field > label,
+.survey-fieldset legend {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.survey-field input[type="text"],
+.survey-field select,
+.survey-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: inherit;
+}
+
+.survey-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.survey-field input:focus-visible,
+.survey-field select:focus-visible,
+.survey-field textarea:focus-visible,
+.survey-option:focus-within,
+.survey-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.survey-radio-list {
+  display: grid;
+  gap: 8px;
+}
+
+.survey-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.survey-option input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.survey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.survey-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.survey-submit:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.survey-reset {
+  border-color: var(--outline);
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+.survey-reset:hover {
+  background: var(--surface-container-high);
 }
 
 @media (min-width: 768px) {
@@ -800,7 +923,7 @@ body {
   color: var(--primary);
 }
 
-.gallery-thumbnail-video .material-icons {
+.gallery-thumbnail-video .material-symbols-outlined {
   font-size: 40px;
 }
 
